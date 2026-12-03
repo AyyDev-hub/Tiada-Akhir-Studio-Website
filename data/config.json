@@ -1,0 +1,43 @@
+{
+  "studio": {
+    "name": "Tiada Akhir Studio",
+    "slogan": "Unlimited Creation!",
+    "developer": "AyyDev",
+    "tagline": "Studio game independen dari Indonesia yang mengembangkan game orisinal.",
+    "email": ""
+  },
+  social: [
+    { name: "YouTube Tiada Akhir Studio", url: "https://www.youtube.com/@tiadaakhirstudio?sub_confirmation=1" },
+    { name: "YouTube AyyDev", url: "https://www.youtube.com/@ayydev221?sub_confirmation=1" },
+    { name: "YouTube AyyGamerz", url: "https://www.youtube.com/@ayygamerz-221?sub_confirmation=1" },
+    { name: "itch.io", url: "https://ayydev.itch.io/" }
+  ],
+  "gamesApi": "https://ayydev-itchio.akunffbya.workers.dev/api/games",
+  "paths": {
+    "logos": "assets/logos/",
+    "games": "assets/games/",
+    "shots": "assets/screenshots/",
+    "news": "assets/news/",
+    "press": "assets/press-kit/"
+  },
+  "pattern": {
+    "light": "https://i.ibb.co/sdMW9YwD/Preview-Tema-Terang.png",
+    "dark": "https://i.ibb.co/q3WK5RGw/Preview-Tema-Gelap.png",
+    "mark": 96,
+    "gap": 0.12,
+    "opacity": 1
+  },
+  "pressAssets": [],
+  "logos": {
+    "black":    { "file": "tiada-akhir-black.png",    "label": "Logo hitam",                 "note": "Latar terang" },
+    "white":    { "file": "tiada-akhir-white.png",    "label": "Logo putih",                 "note": "Latar gelap" },
+    "gradient": { "file": "tiada-akhir-gradient.png", "label": "Logo gradient / full color", "note": "Latar gelap" }
+  },
+  "colors": [
+    ["Primary Blue", "#4dbfff", "Aksen utama, CTA"],
+    ["Deep Navy", "#082f45", "Heading, permukaan gelap"],
+    ["Ocean Blue", "#0970aa", "Tautan, aksen kedua"],
+    ["Sky Blue", "#7dc2e8", "Aksen pendukung"],
+    ["Pale Blue", "#c6deec", "Latar lembut, garis"]
+  ]
+}
