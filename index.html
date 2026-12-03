@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiada Akhir Studio — Unlimited Creation!</title>
+<meta name="description" content="Website resmi Tiada Akhir Studio, studio game independen dari Indonesia.">
+<style>
+:root{
+  --blue:#4dbfff;--navy:#082f45;--ocean:#0970aa;--sky:#7dc2e8;--pale:#c6deec;
+  --bg:#f6fafd;--surface:#fff;--surface2:#eaf3f9;--text:#082f45;--muted:#47697d;--line:#c6deec;
+  --link:#0970aa;--btn:#082f45;--btn-text:#fff;--shadow:0 10px 30px rgba(8,47,69,.08);
+  --logo-light:block;--logo-dark:none;--r:14px;--w:1120px;
+}
+:root[data-theme=dark]{
+  --bg:#06202f;--surface:#0b3149;--surface2:#0a2a3e;--text:#eaf5fc;--muted:#9bbdd1;--line:#175070;
+  --link:#7dc2e8;--btn:#4dbfff;--btn-text:#04202f;--shadow:0 10px 30px rgba(0,0,0,.35);
+  --logo-light:none;--logo-dark:block;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Inter,system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;transition:background .3s,color .3s;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 20px}
+.sec{padding:56px 0}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:800}
+h2{font-size:clamp(1.5rem,3.5vw,2.2rem);font-weight:800;margin-bottom:8px}
+h3{font-size:1.15rem;font-weight:700}
+p.lead{font-size:1.1rem;color:var(--muted);max-width:60ch}
+.muted{color:var(--muted)}
+.sechead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+/* header */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.bar{display:flex;align-items:center;gap:12px;height:64px}
+.brand{display:block;width:150px;flex:none}
+nav{margin-left:auto;display:flex;gap:4px}
+nav a{padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;transition:background .2s,color .2s}
+nav a:hover{background:var(--surface2);color:var(--text)}
+nav a[aria-current=page]{background:var(--navy);color:#fff}
+:root[data-theme=dark] nav a[aria-current=page]{background:var(--blue);color:#04202f}
+.iconbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;font-size:1.1rem}
+#menuBtn{display:none}
+@media(max-width:820px){
+  #menuBtn{display:inline-block;margin-left:auto}
+  nav{position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:0 20px;max-height:0;overflow:hidden;transition:max-height .3s,padding .3s;margin:0}
+  nav.open{max-height:420px;padding:12px 20px 16px}
+  nav a{padding:13px 14px}
+}
+/* logo crop: file asli tidak diubah, hanya ditampilkan dengan crop CSS */
+.logo{position:relative;overflow:hidden;aspect-ratio:1590/474}
+.logo img{position:absolute;width:120.75%;left:-9.68%;top:-65.19%;max-width:none}
+.logo.mark{aspect-ratio:573/474}
+.logo.mark img{width:335%;left:-26.9%}
+.lt{display:var(--logo-light)}.dk{display:var(--logo-dark)}
+/* hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center;min-height:min(78vh,620px);padding-top:48px;padding-bottom:48px}
+.hero p{color:#c6deec;max-width:46ch;margin:18px 0 28px;font-size:1.1rem}
+.hero .logo{width:100%;max-width:340px;justify-self:center;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;min-height:0}.hero .logo{max-width:150px;order:-1;justify-self:start}}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;border:2px solid var(--btn);background:var(--btn);color:var(--btn-text);font:700 .95rem inherit;font-family:inherit;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn.ghost{background:transparent;color:var(--text)}
+.hero .btn{background:var(--blue);border-color:var(--blue);color:#04202f}
+.hero .btn.ghost{background:transparent;color:#fff;border-color:#7dc2e8}
+.btn[aria-disabled=true]{opacity:.55;pointer-events:none}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card .body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card .body .btn{margin-top:auto}
+.cover{aspect-ratio:16/10;background:linear-gradient(135deg,var(--navy),var(--ocean));display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.3rem;text-align:center;padding:12px;position:relative;overflow:hidden}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);color:var(--muted)}
+.tag.st{background:var(--blue);border-color:var(--blue);color:#04202f}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:600 .9rem inherit;font-family:inherit;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:var(--blue);color:#04202f;border-color:var(--blue)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dt{color:var(--muted);font-weight:600}
+.pagehead{background:var(--surface2);border-bottom:1px solid var(--line);padding:48px 0 36px}
+.empty{border:2px dashed var(--line);border-radius:var(--r);padding:28px;text-align:center;color:var(--muted)}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.sw{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface);text-align:left;cursor:pointer;font:inherit;color:var(--text);padding:0}
+.sw i{display:block;height:64px}.sw span{display:block;padding:8px 12px;font-size:.85rem}
+.sw b{display:block}
+.pv{aspect-ratio:16/9;display:grid;place-items:center;border-bottom:1px solid var(--line);overflow:hidden;position:relative}
+.pv .logo{width:86%}
+.bgw{background:#fff}.bgd{background:var(--navy)}.bgc{background:repeating-conic-gradient(#e3edf4 0 25%,#fff 0 50%) 0 0/20px 20px}
+.newsimg{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r)}
+.card>.newsimg{border-radius:0}
+.pv>img{max-width:100%;max-height:100%;object-fit:contain}
+.meta{font-size:.82rem;color:var(--muted)}
+footer{background:var(--navy);color:#c6deec;padding:40px 0 28px;margin-top:40px}
+footer .logo{width:170px}footer a{color:#7dc2e8}
+.fgrid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.flinks{display:flex;gap:16px;flex-wrap:wrap;list-style:none;padding:0}
+#toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,80px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;transition:transform .25s;z-index:99;font-size:.9rem}
+#toast.show{transform:translate(-50%,0)}
+#pat{position:fixed;inset:0;z-index:-1;pointer-events:none;background-repeat:repeat;background-position:center top;transition:opacity .3s}
+main{animation:fade .3s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="pat" aria-hidden="true"></div>
+<a href="#main" class="btn" style="position:absolute;left:-999px" onfocus="this.style.left='8px'" onblur="this.style.left='-999px'">Lewati ke konten</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/" data-link aria-label="Tiada Akhir Studio — Beranda" id="brand"></a>
+    <nav id="nav" aria-label="Navigasi utama"></nav>
+    <button class="iconbtn" id="theme" aria-label="Ganti tema terang/gelap" title="Ganti tema">◐</button>
+    <button class="iconbtn" id="menuBtn" aria-label="Buka menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+<main id="main" tabindex="-1"></main>
+<footer>
+  <div class="wrap fgrid">
+    <div><span class="logo" id="footLogo"></span><p style="margin-top:10px">Unlimited Creation!</p></div>
+    <div><ul class="flinks" id="footNav"></ul><p class="meta" style="color:#9bbdd1;margin-top:12px" id="copy"></p></div>
+  </div>
+</footer>
+<div id="toast" role="status"></div>
+
+<script>
+/* =========================================================
+   KONFIGURASI TERPUSAT — ubah data di sini saja.
+   ========================================================= */
+/* Lokasi file data. Isi konfigurasi sebenarnya ada di data/config.json (menimpa nilai bawaan di bawah). */
+const CONFIG = {
+  files: { config: "data/config.json", games: "data/games.json", news: "data/news.json" },
+  /* Nilai bawaan minimal agar situs tetap tampil jika config.json gagal dimuat */
+  studio: { name: "Tiada Akhir Studio", slogan: "Unlimited Creation!", developer: "AyyDev", tagline: "", email: "" },
+  social: [], gamesApi: "", pattern: {}, pressAssets: [], colors: [],
+  paths: { logos: "assets/logos/", games: "assets/games/", shots: "assets/screenshots/", news: "assets/news/", press: "assets/press-kit/" },
+  logos: {
+    black: { file: "tiada-akhir-black.png", label: "Logo hitam", note: "Latar terang" },
+    white: { file: "tiada-akhir-white.png", label: "Logo putih", note: "Latar gelap" },
+    gradient: { file: "tiada-akhir-gradient.png", label: "Logo gradient / full color", note: "Latar gelap" }
+  },
+  games: [], news: []
+};
+
+/* =========================================================
+   UTIL
+   ========================================================= */
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let P = CONFIG.paths;
+const asset = (dir, f) => /^https?:/.test(f) ? f : dir + f;
+const fmtExt = f => (String(f).split(".").pop() || "").toUpperCase();
+const fmtDate = d => new Date(d).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 1800); };
+
+/* Logo: file asli tidak diubah; kanvas 16:9 berisi padding sehingga ditampilkan dengan crop CSS. */
+const logo = (key, mark) => `<span class="logo${mark ? " mark" : ""}"><img src="${P.logos + CONFIG.logos[key].file}" alt="${mark ? "" : "Logo Tiada Akhir Studio"}" ${mark ? 'role="presentation"' : ""}></span>`;
+const themedLogo = () => `<span class="lt">${logo("black")}</span><span class="dk">${logo("white")}</span>`;
+
+/* =========================================================
+   KOMPONEN
+   ========================================================= */
+const cover = g => `<div class="cover">${esc(g.title)}${g.cover ? `<img src="${esc(asset(P.games, g.cover))}" alt="Cover ${esc(g.title)}" loading="lazy" onerror="this.remove()">` : ""}</div>`;
+const gameCard = g => `<article class="card">${cover(g)}<div class="body">
+  <div class="tags"><span class="tag st">${esc(g.status)}</span><span class="tag">${esc(g.genre)}</span></div>
+  <h3>${esc(g.title)}</h3><p class="muted">${esc(g.summary)}</p>
+  <p class="meta">Platform: ${esc(g.platform.join(", "))}</p>
+  <a class="btn" href="/games/${g.slug}" data-link>Lihat detail</a></div></article>`;
+const newsImg = n => n.image ? `<img class="newsimg" src="${esc(asset(P.news, n.image))}" alt="" loading="lazy" onerror="this.remove()">` : "";
+const newsCard = n => `<article class="card">${newsImg(n)}<div class="body"><span class="meta">${fmtDate(n.date)}</span><h3>${esc(n.title)}</h3>
+  <p class="muted">${esc(n.summary)}</p><a class="btn ghost" href="/news/${n.slug}" data-link>Baca selengkapnya</a></div></article>`;
+const head = (t, p) => `<section class="pagehead"><div class="wrap"><h1 style="font-size:clamp(2rem,5vw,3.2rem)">${t}</h1><p class="lead" style="margin-top:10px">${p}</p></div></section>`;
+const socialLinks = () => CONFIG.social.map(s => s.url
+  ? `<a class="btn ghost" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`
+  : `<span class="btn ghost" aria-disabled="true">${esc(s.name)} (belum diisi)</span>`).join("");
+
+/* =========================================================
+   HALAMAN
+   ========================================================= */
+let gamesState = { s: "loading", msg: "" };
+const gamesNote = () => gamesState.s === "loading" ? `<p class="meta" style="margin-bottom:16px">Memuat daftar game dari itch.io…</p>`
+  : gamesState.s === "error" ? `<div class="empty" style="margin-bottom:20px">Gagal memuat dari itch.io: ${esc(gamesState.msg)}<br>Menampilkan data lokal. <button class="chip" data-reload style="margin-top:10px">Coba lagi</button></div>` : "";
+/* Press Kit media: cover game lokal + screenshot + CONFIG.pressAssets, semuanya dari folder assets/ */
+function pressMedia() {
+  const art = [], shots = [];
+  CONFIG.games.forEach(g => {
+    if (g.cover && !/^https?:/.test(g.cover)) art.push({ dir: P.games, file: g.cover, label: `Cover ${g.title}` });
+    g.screenshots.forEach((f, i) => shots.push({ dir: P.shots, file: f, label: `Screenshot ${g.title} #${i + 1}` }));
+  });
+  CONFIG.pressAssets.forEach(a => art.push({ dir: P.press, file: a.file, label: a.label || a.file }));
+  const card = a => `<article class="card"><div class="pv bgc"><img src="${esc(a.dir + a.file)}" alt="${esc(a.label)}" loading="lazy"></div><div class="body">
+    <h3>${esc(a.label)}</h3><p class="meta">${esc(a.file)} · ${fmtExt(a.file)}</p><a class="btn" href="${esc(a.dir + a.file)}" download>Unduh</a></div></article>`;
+  const block = (t, list) => `<section class="sec" style="padding-top:0"><div class="wrap"><h2>${t}</h2>${list.length ? `<div class="grid" style="margin-top:16px">${list.map(card).join("")}</div>` : `<div class="empty" style="margin-top:16px">Belum ada aset. Lihat petunjuk di folder assets/.</div>`}</div></section>`;
+  return block("Artwork game", art) + block("Screenshots", shots);
+}
+const pages = {
+  home() {
+    const G = CONFIG.games;
+    return `<section class="hero"><div class="wrap"><div>
+      <h1>${CONFIG.studio.slogan}</h1><p>${CONFIG.studio.tagline}</p>
+      <div class="btns"><a class="btn" href="/games" data-link>Jelajahi game</a><a class="btn ghost" href="/about" data-link>Tentang studio</a></div></div>
+      ${logo("gradient", true)}</div></section>
+    <section class="sec"><div class="wrap"><div class="sechead"><div><h2>Game unggulan</h2><p class="muted">Proyek yang sedang dan telah kami kerjakan.</p></div>
+      <a href="/games" data-link>Lihat semua game</a></div><div class="grid">${G.map(gameCard).join("")}</div></div></section>
+    <section class="sec" style="padding-top:0"><div class="wrap"><div class="sechead"><div><h2>Berita terbaru</h2></div><a href="/news" data-link>Semua berita</a></div>
+      <div class="grid">${CONFIG.news.slice(0, 3).map(newsCard).join("")}</div></div></section>
+    <section class="sec" style="padding-top:0"><div class="wrap"><h2>Sorotan pengembangan</h2><div class="grid">
+      ${G.map(g => `<div class="panel"><span class="tag st">${esc(g.status)}</span><h3 style="margin-top:10px">${esc(g.title)}</h3><p class="muted">${esc(g.genre)}</p></div>`).join("")}</div>
+      <div class="btns" style="margin-top:32px"><a class="btn" href="/games" data-link>Lihat seluruh game</a></div></div></section>`;
+  },
+  games() {
+    const sts = ["Semua", ...new Set(CONFIG.games.map(g => g.status))];
+    return head("Games", "Seluruh game orisinal Tiada Akhir Studio.") + `<section class="sec"><div class="wrap">${gamesNote()}
+      <div class="filters" role="group" aria-label="Filter status">${sts.map((s, i) => `<button class="chip" data-filter="${esc(s)}" aria-pressed="${i === 0}">${esc(s)}</button>`).join("")}</div>
+      <div class="grid" id="gameGrid">${CONFIG.games.map(gameCard).join("")}</div></div></section>`;
+  },
+  game(slug) {
+    const g = CONFIG.games.find(x => x.slug === slug); if (!g) return pages.notfound();
+    const rel = CONFIG.games.filter(x => x.slug !== slug);
+    const links = g.links.length ? g.links.map(l => l.url ? `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>` : `<span class="btn" aria-disabled="true">${esc(l.label)} (tautan belum diisi)</span>`).join("") : `<span class="muted">Belum ada tautan unduhan.</span>`;
+    return head(esc(g.title), esc(g.genre)) + `<section class="sec"><div class="wrap"><div class="two">
+      <div>${cover(g).replace('class="cover"', 'class="cover" style="border-radius:14px"')}</div>
+      <div class="panel"><h2>Overview</h2><p class="muted">${esc(g.overview)}</p>
+        <dl style="margin:18px 0"><dt>Genre</dt><dd>${esc(g.genre)}</dd><dt>Platform</dt><dd>${esc(g.platform.join(", "))}</dd><dt>Status</dt><dd>${esc(g.status)}</dd></dl>
+        <div class="btns">${links}</div></div></div></div></section>
+    <section class="sec" style="padding-top:0"><div class="wrap"><h2>Screenshots</h2>
+      ${g.screenshots.length ? `<div class="grid">${g.screenshots.map(s => `<img class="panel" style="padding:0" src="${esc(asset(P.shots, s))}" alt="Screenshot ${esc(g.title)}" loading="lazy">`).join("")}</div>` : `<div class="empty">Screenshot belum tersedia. Tambahkan nama file ke <code>screenshots</code> di CONFIG.</div>`}
+      ${g.trailer ? `<h2 style="margin-top:32px">Trailer</h2><div style="aspect-ratio:16/9"><iframe src="${esc(g.trailer)}" title="Trailer ${esc(g.title)}" loading="lazy" allowfullscreen style="width:100%;height:100%;border:0;border-radius:14px"></iframe></div>` : ""}</div></section>
+    <section class="sec" style="padding-top:0"><div class="wrap"><h2>Game lainnya</h2><div class="grid">${rel.map(gameCard).join("")}</div></div></section>`;
+  },
+  about() {
+    return head("Tentang studio", `${CONFIG.studio.name} — ${CONFIG.studio.slogan}`) + `<section class="sec"><div class="wrap two">
+      <div><h2>Tentang kami</h2><p class="muted">Tiada Akhir Studio adalah studio game independen dari Indonesia yang mengembangkan game orisinal. Studio ini dijalankan oleh ${CONFIG.studio.developer}.</p>
+      <h2 style="margin-top:28px">Filosofi kreatif</h2><p class="muted">“${CONFIG.studio.slogan}” berarti proses berkarya yang tidak berhenti: setiap game adalah ide baru yang dikembangkan dengan sungguh-sungguh.</p>
+      <h2 style="margin-top:28px">Fokus pengembangan</h2><p class="muted">Game orisinal dengan identitas tersendiri, dari psychological horror hingga game cozy.</p></div>
+      <div class="panel"><div class="pv bgw" style="border-radius:10px;border:1px solid var(--line)">${logo("black")}</div>
+        <h3 style="margin-top:18px">Brand identity</h3><p class="muted">Logo berbentuk lengkung berkelanjutan yang melambangkan proses tanpa akhir. Palet warna dan aset lengkap tersedia di Press Kit.</p>
+        <div class="btns" style="margin-top:14px"><a class="btn" href="/press-kit" data-link>Buka Press Kit</a></div></div></div></section>`;
+  },
+  news() {
+    return head("News", "Pengumuman, pembaruan game, dan progres pengembangan.") + `<section class="sec"><div class="wrap"><div class="grid">${[...CONFIG.news].sort((a, b) => b.date.localeCompare(a.date)).map(newsCard).join("")}</div></div></section>`;
+  },
+  article(slug) {
+    const n = CONFIG.news.find(x => x.slug === slug); if (!n) return pages.notfound();
+    return head(esc(n.title), fmtDate(n.date)) + `<section class="sec"><div class="wrap" style="max-width:720px">${newsImg(n)}<p style="margin-top:16px">${esc(n.body)}</p><div class="btns" style="margin-top:24px"><a class="btn ghost" href="/news" data-link>Kembali ke berita</a></div></div></section>`;
+  },
+  "press-kit"() {
+    const lg = Object.entries(CONFIG.logos).map(([k, l]) => `<article class="card"><div class="pv ${k === "black" ? "bgc" : "bgd"}">${logo(k)}</div><div class="body">
+      <h3>${l.label}</h3><p class="meta">${l.file} · PNG transparan · ${l.note}</p>
+      <a class="btn" href="${P.logos + l.file}" download>Unduh</a></div></article>`).join("");
+    return head("Media & Press Kit", "Aset resmi untuk kreator konten, YouTuber, dan media.") + `<section class="sec"><div class="wrap">
+      <h2>Tentang studio</h2><p class="lead">${CONFIG.studio.name} adalah studio game independen dari Indonesia yang mengembangkan game orisinal. Slogan: “${CONFIG.studio.slogan}”.</p></div></section>
+      <section class="sec" style="padding-top:0"><div class="wrap"><h2>Logo</h2><p class="muted" style="margin-bottom:20px">Gunakan logo tanpa mengubah warna, bentuk, atau proporsi.</p><div class="grid">${lg}</div></div></section>
+      <section class="sec" style="padding-top:0"><div class="wrap"><h2>Warna resmi</h2><p class="muted" style="margin-bottom:20px">Klik untuk menyalin kode warna.</p>
+      <div class="swatches">${CONFIG.colors.map(c => `<button class="sw" data-copy="${c[1]}"><i style="background:${c[1]}"></i><span><b>${c[0]}</b>${c[1]}<br><small class="muted">${c[2]}</small></span></button>`).join("")}</div></div></section>
+      ${pressMedia()}`;
+  },
+  contact() {
+    return head("Contact", "Hubungi Tiada Akhir Studio.") + `<section class="sec"><div class="wrap two">
+      <div class="panel"><h2>Email</h2>${CONFIG.studio.email ? `<a href="mailto:${esc(CONFIG.studio.email)}">${esc(CONFIG.studio.email)}</a>` : `<p class="muted">Alamat email belum diisi (CONFIG.studio.email).</p>`}</div>
+      <div class="panel"><h2>Tautan resmi</h2><div class="btns" style="flex-direction:column;align-items:stretch">${socialLinks()}</div></div></div></section>`;
+  },
+  notfound() { return head("Halaman tidak ditemukan", "Alamat yang Anda buka tidak ada.") + `<section class="sec"><div class="wrap"><a class="btn" href="/" data-link>Kembali ke beranda</a></div></section>`; }
+};
+
+/* =========================================================
+   ROUTER (History API; otomatis memakai hash jika dibuka via file://)
+   ========================================================= */
+const NAV = [["/", "Home"], ["/games", "Games"], ["/about", "About"], ["/news", "News"], ["/press-kit", "Press Kit"], ["/contact", "Contact"]];
+/* Mode routing: "path" (server http/https), "hash" (file://), "mem" (iframe/sandbox tanpa akses History) */
+let mode = /^https?:$/.test(location.protocol) ? "path" : location.protocol === "file:" ? "hash" : "mem";
+if (mode === "path") { try { history.replaceState(history.state, "", location.href); } catch (e) { mode = "mem"; } }
+let memPath = "/";
+const currentPath = () => {
+  if (mode === "mem") return memPath;
+  let p = mode === "hash" ? location.hash.replace(/^#/, "") : location.pathname;
+  p = "/" + p.replace(/^\/+|\/+$/g, ""); return p === "/index.html" ? "/" : p;
+};
+function resolve(path) {
+  const s = path.split("/").filter(Boolean);
+  if (!s.length) return { key: "/", html: pages.home() };
+  if (s[0] === "games") return { key: "/games", html: s[1] ? pages.game(s[1]) : pages.games() };
+  if (s[0] === "news") return { key: "/news", html: s[1] ? pages.article(s[1]) : pages.news() };
+  if (pages[s[0]] && s.length === 1 && s[0] !== "notfound") return { key: "/" + s[0], html: pages[s[0]]() };
+  return { key: "", html: pages.notfound() };
+}
+let dataErr = "";
+async function loadData() {
+  const get = async (k, isArr) => {
+    const r = await fetch(`${CONFIG.files[k]}?v=${Date.now()}`);
+    if (!r.ok) throw new Error(`${CONFIG.files[k]}: HTTP ${r.status}`);
+    const j = await r.json();
+    if (!!Array.isArray(j) !== isArr) throw new Error(`${CONFIG.files[k]}: isinya harus berupa ${isArr ? "array" : "objek"}`);
+    return j;
+  };
+  try {
+    const [c, g, n] = await Promise.all([get("config", false), get("games", true), get("news", true)]);
+    Object.assign(CONFIG, c, { games: g, news: n }); P = CONFIG.paths; dataErr = "";
+  } catch (err) {
+    console.error("Gagal memuat data JSON:", err);
+    dataErr = (err instanceof SyntaxError ? "format JSON tidak valid (" + err.message + ")" : err instanceof TypeError ? "file tidak bisa dibaca. Jalankan website lewat server, bukan file://" : err.message) + ".";
+  }
+}
+function render(keepScroll) {
+  const { key, html } = resolve(currentPath());
+  const m = $("#main"); m.innerHTML = (dataErr ? `<div class="wrap" style="padding-top:20px"><div class="empty">Gagal memuat file data: ${esc(dataErr)}</div></div>` : "") + html; m.style.animation = "none"; void m.offsetWidth; m.style.animation = "";
+  $("#nav").innerHTML = NAV.map(([p, l]) => `<a href="${p}" data-link ${p === key ? 'aria-current="page"' : ""}>${l}</a>`).join("");
+  const h1 = $("h1", m); document.title = (key === "/" ? "" : (h1 ? h1.textContent + " — " : "")) + "Tiada Akhir Studio" + (key === "/" ? " — Unlimited Creation!" : "");
+  closeMenu(); if (!keepScroll) window.scrollTo(0, 0);
+}
+function go(path) {
+  if (path === currentPath()) return;
+  if (mode === "mem") memPath = path;
+  else if (mode === "hash") { location.hash = path; return; } /* hashchange memanggil render() */
+  else { try { history.pushState({}, "", path); } catch (e) { mode = "mem"; memPath = path; } }
+  render();
+}
+window.addEventListener("popstate", () => { if (mode === "path") render(); });
+window.addEventListener("hashchange", () => { if (mode === "hash") render(); });
+
+/* =========================================================
+   INTERAKSI (event delegation)
+   ========================================================= */
+function closeMenu() { $("#nav").classList.remove("open"); $("#menuBtn").setAttribute("aria-expanded", "false"); }
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[data-link]");
+  if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) { e.preventDefault(); go(a.getAttribute("href")); return; }
+  if (e.target.closest("[data-reload]")) { gamesState = { s: "loading", msg: "" }; render(true); loadGames(); return; }
+  const f = e.target.closest("[data-filter]");
+  if (f) {
+    document.querySelectorAll("[data-filter]").forEach(b => b.setAttribute("aria-pressed", b === f));
+    const st = f.dataset.filter, list = CONFIG.games.filter(g => st === "Semua" || g.status === st);
+    $("#gameGrid").innerHTML = list.length ? list.map(gameCard).join("") : `<div class="empty">Tidak ada game pada kategori ini.</div>`; return;
+  }
+  const c = e.target.closest("[data-copy]");
+  if (c) { (navigator.clipboard ? navigator.clipboard.writeText(c.dataset.copy) : Promise.reject()).then(() => toast("Disalin: " + c.dataset.copy), () => toast(c.dataset.copy)); }
+});
+$("#menuBtn").addEventListener("click", () => { const o = $("#nav").classList.toggle("open"); $("#menuBtn").setAttribute("aria-expanded", o); });
+
+/* Tema: disimpan di localStorage; default terang */
+/* Pattern: dibangun otomatis dari SATU gambar monogram.
+   Papan catur 0°/180°, kolom genap (2,4,6, dst) bergeser setengah baris. Ulangan seamless, tanpa canvas/CORS. */
+function applyPattern() {
+  const p = CONFIG.pattern || {}, el = $("#pat"), u = document.documentElement.dataset.theme === "dark" ? p.dark : p.light;
+  if (!u) { el.innerHTML = ""; return; }
+  const S = p.mark || 96, q = S * (1 + (p.gap ?? 0.12)), H = 2 * q; let im = "";
+  const put = (x, y, rot) => { im += `<image href="${u}" x="${x}" y="${y}" width="${S}" height="${S}"${rot ? ` transform="rotate(180 ${x + S / 2} ${y + S / 2})"` : ""}/>`; };
+  for (let c = 0; c < 2; c++) for (let r = 0; r < 2; r++) {
+    const x = c * q, y = r * q + (c ? q / 2 : 0), rot = (r + c) % 2;
+    put(x, y, rot); if (y + S > H) put(x, y - H, rot); /* sambungan atas-bawah */
+  }
+  el.style.opacity = p.opacity ?? 1;
+  el.innerHTML = `<svg width="100%" height="100%" aria-hidden="true"><defs><pattern id="pp" width="${H}" height="${H}" patternUnits="userSpaceOnUse">${im}</pattern></defs><rect width="100%" height="100%" fill="url(#pp)"/></svg>`;
+}
+function setTheme(t) { document.documentElement.dataset.theme = t; applyPattern(); try { localStorage.setItem("tas-theme", t); } catch (e) {} }
+(function () { let t = "light"; try { t = localStorage.getItem("tas-theme") || "light"; } catch (e) {} document.documentElement.dataset.theme = t; })();
+$("#theme").addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
+
+/* Daftar game dari Worker itch.io (GET /api/games, publik; API key tetap di server).
+   Pembaca respons dibuat toleran: array langsung, atau objek {games:[...]}. Field itch.io yang dipakai:
+   title, short_text, cover_url, url, published, traits (p_android, p_windows, ...).
+   Game dari API menimpa data lokal yang slug-nya sama; game lokal lain (mis. yang masih direncanakan) tetap tampil.
+   Jika API gagal, data lokal CONFIG.games dipakai. */
+async function loadGames() {
+  gamesState = { s: "loading", msg: "" };
+  try {
+    if (!CONFIG.gamesApi) { gamesState = { s: "ok", msg: "" }; return; }
+    const res = await fetch(`${CONFIG.gamesApi}?time=${Date.now()}`);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const json = await res.json();
+    const data = Array.isArray(json) ? json : (json.games || (json.data && json.data.games) || json.data);
+    if (!Array.isArray(data)) throw new Error("Data game invalid");
+    const slug = t => String(t).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    const PL = { p_android: "Android", p_windows: "Windows", p_linux: "Linux", p_osx: "macOS", p_web: "Web" };
+    const plat = d => d.platform ? [].concat(d.platform) : (Array.isArray(d.traits) ? d.traits : []).map(t => PL[t]).filter(Boolean); /* traits bisa {} pada game belum terbit */
+    const local = Object.fromEntries(CONFIG.games.map(g => [g.slug, g]));
+    const fromApi = data.filter(d => d && d.title && d.published !== false).map(d => {
+      const s = slug(d.title), l = local[s] || {}, pl = plat(d), txt = d.short_text || d.description;
+      const url = d.url || d.link;
+      return { slug: s, title: d.title, genre: d.genre || l.genre || "Game", status: d.status || l.status || "Released",
+        platform: pl.length ? pl : (l.platform || ["Belum ditentukan"]),
+        cover: l.cover || d.cover_url || d.still_cover_url || d.image || "", summary: txt || l.summary || "", overview: txt || l.overview || "",
+        screenshots: l.screenshots || [], trailer: l.trailer || "",
+        links: url ? [{ label: "Buka di itch.io", url }] : (l.links || []) };
+    });
+    const used = new Set(fromApi.map(g => g.slug));
+    CONFIG.games = [...fromApi, ...CONFIG.games.filter(g => !used.has(g.slug))];
+    gamesState = { s: "ok", msg: "" };
+  } catch (err) {
+    console.error("Gagal mengambil game:", err);
+    gamesState = { s: "error", msg: err instanceof TypeError ? "tidak bisa terhubung (kemungkinan diblokir CORS: Worker perlu mengirim header Access-Control-Allow-Origin)." : err.message + "." };
+  }
+  render(true);
+}
+
+/* Init: tunggu data/*.json, lalu pasang bagian yang bergantung pada konfigurasi */
+function setup() {
+  applyPattern();
+  $("#brand").innerHTML = themedLogo();
+  $("#footLogo").outerHTML = logo("white");
+  $("#footNav").innerHTML = NAV.map(([p, l]) => `<li><a href="${p}" data-link>${l}</a></li>`).join("");
+  $("#copy").textContent = `© ${new Date().getFullYear()} ${CONFIG.studio.name}`;
+}
+loadData().then(() => { setup(); render(); loadGames(); });
+</script>
+</body>
+</html>
