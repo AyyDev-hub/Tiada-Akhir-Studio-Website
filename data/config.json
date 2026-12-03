@@ -6,11 +6,11 @@
     "tagline": "Studio game independen dari Indonesia yang mengembangkan game orisinal.",
     "email": ""
   },
-  social: [
-    { name: "YouTube Tiada Akhir Studio", url: "https://www.youtube.com/@tiadaakhirstudio?sub_confirmation=1" },
-    { name: "YouTube AyyDev", url: "https://www.youtube.com/@ayydev221?sub_confirmation=1" },
-    { name: "YouTube AyyGamerz", url: "https://www.youtube.com/@ayygamerz-221?sub_confirmation=1" },
-    { name: "itch.io", url: "https://ayydev.itch.io/" }
+  "social": [
+    { "name": "YouTube Tiada Akhir Studio", "url": "https://www.youtube.com/@tiadaakhirstudio?sub_confirmation=1" },
+    { "name": "YouTube AyyDev", "url": "https://www.youtube.com/@ayydev221?sub_confirmation=1" },
+    { "name": "YouTube AyyGamerz", "url": "https://www.youtube.com/@ayygamerz-221?sub_confirmation=1" },
+    { "name": "itch.io", "url": "https://ayydev.itch.io/" }
   ],
   "gamesApi": "https://ayydev-itchio.akunffbya.workers.dev/api/games",
   "paths": {
