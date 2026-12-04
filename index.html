@@ -3,6 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Semua path relatif (data/, assets/) harus dihitung dari akar situs, bukan dari URL rute seperti /games/slug. */
+(function () {
+  if (!/^https?:$/.test(location.protocol)) return;
+  var m = location.pathname.match(/^(.*?\/)(?:games|news|about|press-kit|contact)(?:\/|$)/);
+  var b = document.createElement("base");
+  b.href = m ? m[1] : location.pathname.replace(/[^\/]*$/, "");
+  document.head.appendChild(b);
+})();
+</script>
 <title>Tiada Akhir Studio — Unlimited Creation!</title>
 <meta name="description" content="Website resmi Tiada Akhir Studio, studio game independen dari Indonesia.">
 <style>
@@ -115,7 +125,7 @@ main{animation:fade .3s ease both}
 </head>
 <body>
 <div id="pat" aria-hidden="true"></div>
-<a href="#main" class="btn" style="position:absolute;left:-999px" onfocus="this.style.left='8px'" onblur="this.style.left='-999px'">Lewati ke konten</a>
+<a href="#main" class="btn" onclick="event.preventDefault();document.getElementById('main').focus()" style="position:absolute;left:-999px" onfocus="this.style.left='8px'" onblur="this.style.left='-999px'">Lewati ke konten</a>
 <header>
   <div class="wrap bar">
     <a class="brand" href="/" data-link aria-label="Tiada Akhir Studio — Beranda" id="brand"></a>
@@ -299,7 +309,9 @@ async function loadData() {
   const get = async (k, isArr) => {
     const r = await fetch(`${CONFIG.files[k]}?v=${Date.now()}`);
     if (!r.ok) throw new Error(`${CONFIG.files[k]}: HTTP ${r.status}`);
-    const j = await r.json();
+    const t = await r.text();
+    if (/^\s*</.test(t)) throw new Error(`${CONFIG.files[k]}: tidak ditemukan di server (server mengembalikan halaman HTML). Pastikan folder data/ ada di samping index.html`);
+    const j = JSON.parse(t);
     if (!!Array.isArray(j) !== isArr) throw new Error(`${CONFIG.files[k]}: isinya harus berupa ${isArr ? "array" : "objek"}`);
     return j;
   };
